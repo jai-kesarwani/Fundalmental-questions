@@ -1,0 +1,33 @@
+// Program of conversion of decimal number to octal
+
+#include<iostream>
+using namespace std;
+
+int decimal_to_octal(int decimal){
+  if(decimal==0){
+    return 0;
+  }
+
+  return decimal % 8 + 10 * decimal_to_octal(decimal/8);
+}
+
+int decimal_to_binary(int decimal){
+  if(decimal==0){
+    return 0;
+  }
+
+  return binary % 2 + 10 * decimal_to_binary(decimal/2);
+}
+
+int main(){
+  int decimal;
+  cout<<"Enter a number: "<<endl;
+  cin>>decimal;
+
+  cout<<"The octal number of "<<decimal<<" is "<< decimal_to_octal(decimal) <<endl;
+
+  cout<<"The binary number of "<<decimal<<" is "<< decimal_to_binary(decimal) <<endl;
+
+  return 0;
+
+}
